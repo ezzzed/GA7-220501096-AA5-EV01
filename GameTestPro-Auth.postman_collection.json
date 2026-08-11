@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "GameTestPro - API Autenticación",
+    "description": "Colección para probar la API de autenticación de usuarios (AA5-EV01/EV02)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login - Correcto",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"correo\": \"logan@test.com\",\n    \"clave\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost/GameTestPro-API-Auth/login.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "path": ["GameTestPro-API-Auth", "login.php"]
+        }
+      }
+    },
+    {
+      "name": "Login - Contraseña incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"correo\": \"logan@test.com\",\n    \"clave\": \"clave-incorrecta\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost/GameTestPro-API-Auth/login.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "path": ["GameTestPro-API-Auth", "login.php"]
+        }
+      }
+    },
+    {
+      "name": "Registro - Usuario nuevo",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"documento\": \"1122334455\",\n    \"nombres\": \"Carlos\",\n    \"apellidos\": \"Pineda\",\n    \"correo\": \"carlos@test.com\",\n    \"telefono\": \"3009998877\",\n    \"clave\": \"miclave123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost/GameTestPro-API-Auth/registro.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "path": ["GameTestPro-API-Auth", "registro.php"]
+        }
+      }
+    }
+  ]
+}
